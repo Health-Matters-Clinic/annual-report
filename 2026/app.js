@@ -36,9 +36,10 @@
   function fmt(n, dec) { return n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
   function countUp(el) {
     var to = parseFloat(el.getAttribute('data-count')); var dec = (el.getAttribute('data-count').split('.')[1] || '').length;
-    if (reduce || isNaN(to)) { el.textContent = fmt(to, dec); return; }
+    var sfx = el.getAttribute('data-suffix') || '';
+    if (reduce || isNaN(to)) { el.textContent = fmt(to, dec) + sfx; return; }
     var t0 = null, dur = 1400;
-    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur); var e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e, dec); if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(to, dec); }
+    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur); var e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e, dec) + sfx; if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(to, dec) + sfx; }
     requestAnimationFrame(step);
   }
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {

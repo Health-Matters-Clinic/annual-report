@@ -116,7 +116,7 @@ p{margin:0 0 16px}
 .card{background:#fff;border-radius:28px;padding:clamp(22px,3vw,40px)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
 .cards.two{grid-template-columns:repeat(2,1fr)}
-.card.c-blue .chip{background:#fff;color:#000}.card.c-coral .chip,.card.c-yellow .chip{background:#000;color:#fff}
+.card.c-black{background:#0A0A0A;color:#fff}.card.c-black .chip{background:#fff;color:#000}.card.c-blue .chip{background:#fff;color:#000}.card.c-coral .chip,.card.c-yellow .chip{background:#000;color:#fff}
 .chip{display:inline-block;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:#000;color:#fff;margin:0 6px 6px 0}
 .chip.b{background:var(--blue)}.chip.y{background:var(--yellow);color:#000}.chip.c{background:var(--coral);color:#000}
 .quote{padding:clamp(40px,6vw,90px) 0}

@@ -81,9 +81,9 @@ p{margin:0 0 16px}
 .chapter .ph .shape{position:absolute;inset:auto auto -12% -10%;width:60%;aspect-ratio:1;border-radius:50%;opacity:.95;mix-blend-mode:multiply}
 .chapter .tx{padding:clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;container-type:inline-size}
 .chapter .n{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;font-size:14px;letter-spacing:.14em;margin-bottom:16px}
-.chapter h3.display{font-size:clamp(38px,5.6vw,92px);margin:0 0 18px}
+.chapter h3.display{font-size:min(clamp(30px,5.6vw,92px),11cqw);margin:0 0 18px}
 /* Titles with a very long word (Infrastructure) size to their own column, so the word can never be wider than the card. */
-.chapter h3.display.long{font-size:clamp(24px,7.6cqw,84px);overflow-wrap:break-word}
+.chapter h3.display.long{font-size:clamp(19px,7.6cqw,84px);overflow-wrap:break-word}
 .chapter .st{font-family:Georgia,serif;font-style:italic;font-size:clamp(18px,1.8vw,26px);line-height:1.35;margin:0 0 26px;max-width:22em}
 .chapter .go{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:rgba(255,255,255,.75);transition:transform .3s}
 .chapter:hover .go{transform:translateX(8px)}

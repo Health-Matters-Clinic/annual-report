@@ -20,7 +20,7 @@
 <script>
 (function(){var el=document.getElementById('pop'),key='hmcPodPop',done=false;
 function seen(){try{return Date.now()-+localStorage.getItem(key)<6048e5}catch(e){return false}}
-function open_(){if(done||seen())return;done=true;el.hidden=false;requestAnimationFrame(function(){el.classList.add('on')})}
+function open_(){var lbx=document.getElementById('lb');if(lbx&&!lbx.hidden)return;if(done||seen())return;done=true;el.hidden=false;requestAnimationFrame(function(){el.classList.add('on')})}
 function close_(){el.classList.remove('on');el.hidden=true;try{localStorage.setItem(key,Date.now())}catch(e){}}
 el.querySelector('.x').onclick=close_;el.querySelector('.later').onclick=close_;
 addEventListener('keydown',function(e){if(e.key==='Escape'&&!el.hidden)close_()});
@@ -35,7 +35,7 @@ function shut(){lb.hidden=true;f.innerHTML='';document.body.style.overflow='';if
 document.addEventListener('click',function(e){var a=e.target.closest('[data-yt]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();back=a;var id=a.getAttribute('data-yt');
 if(id){var v=document.createElement('iframe');v.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';v.title='Episode video';v.allow='autoplay; encrypted-media; picture-in-picture';v.allowFullscreen=true;f.appendChild(v)}
 else{f.innerHTML='<div class="soon"><h3></h3><p>This episode is on its way. Subscribe so you catch it the day it lands.</p><a class="pillw" href="https://www.youtube.com/@healthmatters.clinic?sub_confirmation=1">Subscribe on YouTube</a></div>';f.querySelector('h3').textContent=a.getAttribute('data-title')}
-lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.lbx').focus()});
+var pp=document.getElementById('pop');if(pp&&!pp.hidden){pp.classList.remove('on');pp.hidden=true}lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.lbx').focus()});
 lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.lbx'))shut()});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)shut()})})();
 </script>
